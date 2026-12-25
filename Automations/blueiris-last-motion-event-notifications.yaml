@@ -449,6 +449,12 @@ actions:
     value_template: >
       {{ trigger.to_state.attributes.get('event_type') is not none }}
 
+  # Only a new detection: after Blue Iris was away, the sensor comes back with its last one.
+  - condition: template
+    value_template: >
+      {{ trigger.to_state.last_updated - as_datetime(trigger.to_state.attributes.last_detection)
+         < timedelta(seconds=1) }}
+
   - condition: template
     value_template: >
       {{ (not (use_alarm_filter | bool)) or alarm_state not in ['disarmed', 'unarmed'] }}
@@ -464,10 +470,6 @@ actions:
   - condition: template
     value_template: >
       {{ not (suppress_for_event_type | bool) }}
-
-  - condition: template
-    value_template: >
-      {{ states(camera_entity) not in ['unknown', 'unavailable'] }}
 
   - condition: state
     entity_id: !input notification_mute_helper
