@@ -475,11 +475,17 @@ actions:
     entity_id: !input notification_mute_helper
     state: "off"
 
-  - action: blueiris.latest_motion_event_snapshot
-    target:
-      entity_id: "{{ camera_entity }}"
-    response_variable: bi_snapshot
-    continue_on_error: true
+  # A picture only while the camera is there. Otherwise each alert would wait for one that can't come, and hold up the next.
+  - if:
+      - condition: template
+        value_template: >
+          {{ states(camera_entity) not in ['unknown', 'unavailable'] }}
+    then:
+      - action: blueiris.latest_motion_event_snapshot
+        target:
+          entity_id: "{{ camera_entity }}"
+        response_variable: bi_snapshot
+        continue_on_error: true
 
   - choose:
       - conditions:

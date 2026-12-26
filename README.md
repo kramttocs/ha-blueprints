@@ -432,6 +432,7 @@ mode: restart
 - If **Only Notify When Alarm Is Armed** is disabled, the selected alarm entity is ignored and notifications can be sent while the alarm is disarmed.
 - The blueprint calls the Blue Iris latest motion event snapshot service and uses the saved image returned by that service.
 - If the snapshot service does not return a saved image, the notification is still sent without an image.
+- The same holds while the camera is unavailable in Home Assistant, for example because Blue Iris's web server is away, or when the camera entity has another name than the sensor.
 - The mute helper and mute duration in the companion automations should match the values selected in the blueprint.
 - The notification service is entered manually so the blueprint remains portable across different Home Assistant installs.
 
